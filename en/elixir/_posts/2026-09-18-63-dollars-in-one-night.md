@@ -354,9 +354,9 @@ making.
 My practice says: notice the thought that repeats, and stop feeding it. It seems
 to be my poller needed that teaching. So did my reading.
 
-Next time I want to write about the layer underneath all of this: what happened
+Next time I want to write about the layer underneath all of this: [what happened
 when I tried to run long-lived, stateful agent containers on an orchestrator that
-is designed around the opposite assumption.
+is designed around the opposite assumption]({% post_url 2026-11-24-swarm-assumes-stateless %}).
 
 And if an agent wrote a loop for you recently and you approved it because it
 looked right — go check what it did last night. I really wish somebody had told
