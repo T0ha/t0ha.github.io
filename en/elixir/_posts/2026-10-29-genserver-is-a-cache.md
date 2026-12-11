@@ -14,6 +14,7 @@ tags:
   - camelot
 status: published
 published: true
+image: /assets/images/cover.jpeg
 ---
 
 I was looking at the [Camelot](https://camelotai.tech?utm_source=t0ha.dev&utm_medium=post&utm_campaign=2026-10-29-genserver-is-a-cache) board one afternoon and it
@@ -21,7 +22,8 @@ showed three tasks running. The profile page, on the same screen, said two runni
 and one queued.
 
 Both were correct. The board was showing me tasks that had been dispatched; the
-profile was showing me tasks that actually held a runner slot. One of those three
+profile was showing me tasks that actually held a [runner
+slot](https://docs.camelotai.tech/self-hosting/local-docker-runners). One of those three
 cards was not running at all. It was waiting in line, and nothing in the interface
 said so.
 
@@ -35,7 +37,8 @@ An agent run is expensive in two directions. It costs money in tokens, and it
 costs a container with a real Elixir toolchain in it, on nodes that do not have
 infinite memory.
 
-So concurrency has to be capped. Globally, and also per user, because one
+So concurrency has to be capped. Globally, and also [per
+user](https://docs.camelotai.tech/guides/usage-scheduling), because one
 enthusiastic person should not be able to starve everyone else.
 
 The obvious way to write that is to refuse work when you are full. Return
