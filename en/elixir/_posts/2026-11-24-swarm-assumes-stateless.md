@@ -15,6 +15,7 @@ tags:
   - camelot
 status: published
 published: true
+image: /assets/images/cover.jpeg
 ---
 
 Every orchestrator I have used is built on one comfortable assumption: your
@@ -27,7 +28,7 @@ That assumption is correct for web applications. It is why
 
 It is wrong for what I am running.
 
-A [Camelot AI](https://camelotai.tech?utm_source=t0ha.dev&utm_medium=post&utm_campaign=2026-11-24-swarm-assumes-stateless) agent session is one CLI process, inside one container, working on a checked-out
+A [Camelot AI](https://camelotai.tech?utm_source=t0ha.dev&utm_medium=post&utm_campaign=2026-11-24-swarm-assumes-stateless) agent session is one CLI process, inside [one container](https://docs.camelotai.tech/self-hosting/cluster-runners), working on a checked-out
 repository, for up to forty minutes. It is stateful, it is long, and it is
 pinned to a specific container. If that container goes away in the middle, the
 run is not "rescheduled". It is lost, together with whatever it was in the
@@ -274,7 +275,7 @@ socket proxy doing its job.
 
 None of this makes Swarm a bad tool. It does exactly what it says: it keeps
 services running and replaces containers freely. The mismatch is mine. I brought
-a stateful, long-lived, pinned workload to an orchestrator built on the premise
+a [stateful, long-lived, pinned workload](https://docs.camelotai.tech/self-hosting/local-docker-runners) to an orchestrator built on the premise
 that no such thing exists.
 
 If I were starting again I would probably not pick a different orchestrator.
