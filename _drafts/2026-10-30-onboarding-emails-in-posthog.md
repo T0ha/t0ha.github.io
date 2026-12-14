@@ -10,7 +10,7 @@ tags:
   - automation
   - posthog
   - email
-status: idea
+status: draft
 categories:
   - automation
   - buildinpublic
