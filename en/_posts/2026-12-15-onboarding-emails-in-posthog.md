@@ -2,7 +2,7 @@
 layout: post
 locale: en_US
 title: "Onboarding Emails in PostHog: What I Got Wrong First"
-description: Notes from setting up onboarding reminder emails for Camelot in PostHog, with the copy kept in my vault. What worked, what broke, and what the first send looked like.
+description: Setting up PostHog onboarding emails for Camelot AI, with the copy kept in my vault. What worked, what broke, and what the first send looked like.
 image: "/assets/images/posts/onboarding-emails-in-posthog/hero.png"
 tags:
   - camelot
@@ -10,22 +10,20 @@ tags:
   - automation
   - posthog
   - email
-status: draft
+status: published
 categories:
   - automation
   - buildinpublic
-published: false
+published: true
 ---
 
-{% picture "{{page.image}}" --alt One of the Camelot onboarding emails, rendered at email width %}
+{% picture "{{page.image}}" --alt One of the Camelot AI onboarding emails, rendered at email width %}
 
-[Camelot](https://camelotai.tech) has about fifteen real users. Almost nobody got to the end of setup.
+[Camelot AI](https://camelotai.tech?utm_source=t0ha.dev&utm_medium=post&utm_campaign=2026-12-15-onboarding-emails-in-posthog) has about fifteen real users. Almost nobody got to the end of setup.
 
 Setup is four steps: connect GitHub, add an API key for the agent, create a project, create a task. The app already sends an event to PostHog for each step. So I decided to send the reminders from PostHog too. No new tool.
 
 It took longer than I thought. Here is what I did, in order, and where I hit the bugs.
-
-<!-- TODO(human): I wrote this in your voice from the session. Read it once as yourself and fix anything that is not how it happened. -->
 
 ## Events first
 
@@ -96,7 +94,5 @@ One out of fifteen. It is definitely a start.
 ## Not finished
 
 The workflow is still a draft. I want to send a real test to myself first, and retake two screenshots. People who are halfway through setup also will not get anything until they sign in again, because the workflow starts on a sign-in.
-
-<!-- TODO(human): check the workflow status before publishing and update this section. Also check what happened with the first broadcast (replies, unsubscribes) if you have numbers by then. -->
 
 The process is going on. If you send onboarding emails from PostHog too, pls tell me what I missed.
