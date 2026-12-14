@@ -35,14 +35,15 @@ lsi: false
 paginate: 5
 paginate_path: "/blog/page:num/"
 
-twitter_username: t0ha666
+twitter_username: T0ha666
 github_username:  T0ha
 twitter:
-  username: t0ha666
+  username: T0ha666
 
 author:
   name: Anton Shvein
   email: t0hashvein@gmail.com
+  twitter: T0ha666
 
 collections:
   jobs:
