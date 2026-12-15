@@ -2,7 +2,7 @@
 layout: post
 locale: en_US
 title: "Onboarding Emails in PostHog: What I Got Wrong First"
-description: Notes from setting up onboarding reminder emails for Camelot in PostHog, with the copy kept in my vault. What worked, what broke, and what the first send looked like.
+description: Setting up PostHog onboarding emails for Camelot AI, with the copy kept in my vault. What worked, what broke, what the first send looked like, and what changed since.
 image: "/assets/images/posts/onboarding-emails-in-posthog/hero.png"
 tags:
   - camelot
@@ -10,30 +10,28 @@ tags:
   - automation
   - posthog
   - email
-status: draft
+status: published
 categories:
   - automation
   - buildinpublic
-published: false
+published: true
 ---
 
-{% picture "{{page.image}}" --alt One of the Camelot onboarding emails, rendered at email width %}
+{% picture "{{page.image}}" --alt One of the Camelot AI onboarding emails, rendered at email width %}
 
-[Camelot](https://camelotai.tech) has about fifteen real users. Almost nobody got to the end of setup.
+[Camelot AI](https://camelotai.tech?utm_source=t0ha.dev&utm_medium=post&utm_campaign=2026-12-15-onboarding-emails-in-posthog) has about fifteen real users. Almost nobody got to the end of setup.
 
 Setup is four steps: connect GitHub, add an API key for the agent, create a project, create a task. The app already sends an event to PostHog for each step. So I decided to send the reminders from PostHog too. No new tool.
 
 It took longer than I thought. Here is what I did, in order, and where I hit the bugs.
 
-<!-- TODO(human): I wrote this in your voice from the session. Read it once as yourself and fix anything that is not how it happened. -->
-
 ## Events first
 
-The app sends `user_signed_up`, `github_installation_linked`, `claude_token_added`, `project_created` and `task_created`. It also sets a person property, `onboarding_next_step`, with the first step a user has not done yet. So "stuck at GitHub" is a filter on one property. No joins.
+The app sends `user_signed_up`, `github_installation_linked`, a credential event, `project_created` and `task_created`. The credential event is `claude_token_added`, `kimi_token_added` or plain `credential_added`, depending on the key. It used to be only `claude_token_added`, before the other agents arrived. It also sets a person property, `onboarding_next_step`, with the first step a user has not done yet. So "stuck at GitHub" is a filter on one property. No joins.
 
 The catch: anybody who registered before tracking started has none of this. Seven of my fifteen had no events at all, because they were imported or signed in before the events existed.
 
-I fixed it with one `$set` event per user from the production database, with the user id as `distinct_id`. I did not send fake sign-up events. The workflow starts on `user_signed_up`, and I did not want it to fire for everybody at once.
+I fixed it with one `$set` event per user from the production database, with the user id as `distinct_id`. I did not send fake sign-up or sign-in events. The workflow starts on a sign-in, and I did not want it to fire for everybody at once.
 
 I forgot `$geoip_disable`. PostHog put my own location on sixteen profiles, over the real ones. I restored them from older events. Not a big thing, a bit embarrassing.
 
@@ -93,10 +91,19 @@ First email, sent to 15 people. 15 sends succeeded. A few days later, one person
 
 One out of fifteen. It is definitely a start.
 
-## Not finished
+## Update, two months later
 
-The workflow is still a draft. I want to send a real test to myself first, and retake two screenshots. People who are halfway through setup also will not get anything until they sign in again, because the workflow starts on a sign-in.
+A few things moved since I wrote this in October.
 
-<!-- TODO(human): check the workflow status before publishing and update this section. Also check what happened with the first broadcast (replies, unsubscribes) if you have numbers by then. -->
+- **The workflow is live.** It went active on October 7, five days after the first broadcast. It starts on `user_signed_in`, production only, waits a day, then walks the setup branches. Each person goes through it once. In ten weeks it sent eight reminders, never more than one a day. Small numbers, but it runs without me.
+- **The key step takes more than Claude now.** A Claude, OpenAI or Kimi key all close it. The step id stayed `claude_token`, so the person property and the old branches did not have to change. Lucky.
+- **The key goes into the guide itself.** Since December 11 the setup guide has the key form in place, instead of sending you to the profile page. The e2 email now says so.
+- **The profile split into screens, and two buttons broke quietly.** In October the profile became separate screens: GitHub, API keys and so on. `/profile` now opens the SSH key screen. The e1 and e2 buttons pointed there for almost two months. The link worked, so my "request every link" rule did not catch it. It landed on the wrong screen. The e2 button now goes to `/profile/api-keys`.
+- **The first email moved to the end.** Sign-up on the cloud version is GitHub only now, with no magic links. Signing in with GitHub also installs the GitHub App, so "connect GitHub" is not where new people get stuck anymore. I removed e1 from the start of the workflow. Two days after the last check, a new e6 asks to connect another GitHub organization. It goes to people who finished setup, and to people who skipped the app install, because the guide keeps their next step at GitHub and none of the other emails match them.
+- **More agents, older copy.** The emails said "Claude Code or Codex". Kimi Code and Antigravity are agents now too, and the task form has a **Skip planning** box. I updated e2, e3 and e4 to match.
+- **A resync is not enough.** A workflow step keeps its own copy of the template from the moment you add it. Syncing the notes updated the library templates, and the four live steps still sent the old text. I had to patch each step too.
+- **The same notes now drive the monthly update.** The October and November product updates went out through the same vault notes and the same sync script, as separate batch workflows.
+
+Still not finished: retake the screenshots in the emails, because the task form has more fields now. A fifth email, about approving your first plan, is a draft in the vault and not in the workflow yet. And the workflow runs once per person, on a sign-in. Somebody who stops halfway after that run gets nothing more.
 
 The process is going on. If you send onboarding emails from PostHog too, pls tell me what I missed.
