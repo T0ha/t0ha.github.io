@@ -1,20 +1,20 @@
 ---
 layout: post
 locale: en_US
-title: "How I Run Marketing from a Markdown Vault"
-description: "My marketing for Camelot AI lives in a folder of Markdown notes, run by agent prompts and GitHub pull requests. This is the first part of a series on how it works."
+title: "How I Run Marketing with AI Agents and GitHub Pull Requests"
+description: "My marketing for Camelot AI lives in a folder of Markdown notes, run by AI agents and GitHub pull requests. This is the first part of a series on how it works."
 image: "/assets/images/posts/camelotai_error_loop.png"
 tags:
   - camelot
   - buildinpublic
   - automation
   - ai-agents
-  - markdown
-status: draft
+  - ai
+status: published
 categories:
   - automation
   - buildinpublic
-published: false
+published: true
 ---
 
 {% picture "{{page.image}}" --alt A Camelot AI task board card with a long list of agent runs behind it %}
