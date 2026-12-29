@@ -104,6 +104,6 @@ A few things moved since I wrote this in October.
 - **A resync is not enough.** A workflow step keeps its own copy of the template from the moment you add it. Syncing the notes updated the library templates, and the four live steps still sent the old text. I had to patch each step too.
 - **The same notes now drive the monthly update.** The October and November product updates went out through the same vault notes and the same sync script, as separate batch workflows.
 
-Still not finished: retake the screenshots in the emails, because the task form has more fields now. A fifth email, about approving your first plan, is a draft in the vault and not in the workflow yet. And the workflow runs once per person, on a sign-in. Somebody who stops halfway after that run gets nothing more.
+Still not finished: a fifth email, about approving your first plan, is a draft in the vault and not in the workflow yet. And the workflow runs once per person, on a sign-in. Somebody who stops halfway after that run gets nothing more.
 
 The process is going on. If you send onboarding emails from PostHog too, pls tell me what I missed.
