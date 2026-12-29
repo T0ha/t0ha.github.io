@@ -3,7 +3,7 @@ layout: post
 locale: en_US
 title: "How I Run Marketing with AI Agents and GitHub Pull Requests"
 description: "How I run marketing with AI agents and GitHub pull requests from a private Obsidian vault, where every post and plan waits for my merge. Part 1 of a series."
-image: "/assets/images/posts/marketing-ai-agents-github-pull-requests.jpg"
+image: "/assets/images/posts/marketing-ai-agents-github-pull-requests.png"
 tags:
   - camelot
   - buildinpublic
@@ -17,7 +17,7 @@ categories:
 published: true
 ---
 
-{% picture "{{page.image}}" --alt Minimalist diagram of Markdown note cards flowing through a git pull request merge into finished published sheets %}
+{% picture "{{page.image}}" --alt Camelot AI board for the Content project showing scheduled marketing cards, Blog article in PR #11, and completed tasks in Done %}
 
 I don't know why, but social media is boring for me. Marketing even more. Still, [Camelot AI](https://camelotai.tech/?utm_source=t0ha.dev&utm_medium=post&utm_campaign=vault-series) is in public beta, and a product nobody hears about is a product nobody tries. So I needed marketing that runs without me sitting in front of it every day.
 
