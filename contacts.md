@@ -38,6 +38,9 @@ contacts:
     - platform: twitch
       title: war1and
       user_url: https://www.twitch.tv/war1and
+    - platform: Ko-fi
+      title: war1and
+      user_url: https://ko-fi.com/war1and
   messanger:
     - platform: telegram
       title: "@war1and"
